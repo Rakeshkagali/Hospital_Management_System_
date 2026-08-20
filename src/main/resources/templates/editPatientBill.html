@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>Edit Patient Bill</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+	<style>
+		body {
+			background: #f5f7fa;
+		}
+
+		.card {
+			border-radius: 15px;
+			box-shadow: 0 5px 20px rgba(0, 0, 0, .15);
+		}
+
+		.card-header {
+			background: #0d6efd;
+			color: white;
+			font-size: 25px;
+			font-weight: bold;
+		}
+
+		.form-label {
+			font-weight: bold;
+		}
+
+		.btn {
+			border-radius: 8px;
+		}
+	</style>
+
+	<link th:href="@{/css/hms-enhancements.css}" rel="stylesheet">
+	<meta name="hms-success" th:content="${successMessage}">
+	<meta name="hms-error" th:content="${errorMessage}">
+</head>
+
+<body>
+
+	<div class="container mt-5">
+
+		<div class="row justify-content-center">
+
+			<div class="col-lg-8">
+
+				<div class="card">
+
+					<div class="card-header text-center">
+
+						<i class="bi bi-pencil-square"></i>
+
+						Edit Patient Bill
+
+					</div>
+
+					<div class="card-body">
+
+						<form th:action="@{/dashboard/updateBill}" th:object="${patientBill}" method="post">
+
+							<input type="hidden" th:field="*{billId}">
+
+							<input type="hidden" name="prescriptionId" th:value="${patientBill.prescription.pid}">
+
+
+							<div class="mb-3">
+
+								<label class="form-label">
+
+									Prescription ID
+
+								</label>
+
+								<input type="text" class="form-control" th:value="${patientBill.prescription.pid}"
+									readonly>
+
+							</div>
+
+							<div class="row">
+
+								<div class="col-md-6 mb-3">
+
+									<label class="form-label">
+
+										Medicine Cost
+
+									</label>
+
+									<input type="number" id="medicineCost" class="form-control"
+										th:field="*{medicineCost}" onkeyup="calculateTotal()" required>
+
+								</div>
+
+								<div class="col-md-6 mb-3">
+
+									<label class="form-label">
+
+										Medical Test Charge
+
+									</label>
+
+									<input type="number" id="testCharge" class="form-control" th:field="*{testCharge}"
+										onkeyup="calculateTotal()" required>
+
+								</div>
+								<div class="col-md-6 mb-3">
+
+									<label class="form-label">
+
+										Room Charge
+
+									</label>
+
+									<input type="number" id="roomCharge" class="form-control" th:field="*{roomCharge}"
+										onkeyup="calculateTotal()" required>
+
+								</div>
+
+								<div class="col-md-6 mb-3">
+
+									<label class="form-label">
+
+										Service Charge
+
+									</label>
+
+									<input type="number" id="serviceCharge" class="form-control"
+										th:field="*{serviceCharge}" onkeyup="calculateTotal()" required>
+
+								</div>
+
+							</div>
+
+							<div class="mb-3">
+
+								<label class="form-label">
+
+									Total Cost
+
+								</label>
+
+								<input type="number" id="totalCost" class="form-control" th:field="*{totalCost}"
+									readonly required>
+
+							</div>
+
+							<div class="text-center mt-4">
+
+								<button type="submit" class="btn btn-success me-2">
+
+									<i class="bi bi-check-circle"></i>
+
+									Update Bill
+
+								</button>
+
+								<a th:href="@{/dashboard/viewBills}" class="btn btn-secondary">
+
+									<i class="bi bi-arrow-left"></i>
+
+									Back
+
+								</a>
+
+							</div>
+
+						</form>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+	<script>
+
+		function calculateTotal() {
+
+			let medicine = parseFloat(document.getElementById("medicineCost").value) || 0;
+
+			let test = parseFloat(document.getElementById("testCharge").value) || 0;
+
+			let room = parseFloat(document.getElementById("roomCharge").value) || 0;
+
+			let service = parseFloat(document.getElementById("serviceCharge").value) || 0;
+
+			document.getElementById("totalCost").value =
+				medicine + test + room + service;
+
+		}
+
+		window.onload = calculateTotal;
+
+	</script>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+	<script th:src="@{/js/hms-ui.js}"></script>
+</body>
+
+</html>

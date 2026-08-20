@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Edit Patient</title>
+
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link th:href="@{/css/hms-enhancements.css}" rel="stylesheet">
+	<meta name="hms-success" th:content="${successMessage}">
+	<meta name="hms-error" th:content="${errorMessage}">
+</head>
+
+<body class="bg-light">
+
+	<div class="container mt-5">
+
+		<h2 class="text-center">Edit Patient</h2>
+
+		<form th:action="@{/dashboard/patient/update}" th:object="${patient}" method="post">
+
+			<input type="hidden" th:field="*{patientId}">
+
+			<div class="mb-3">
+				<label>Admission Date</label>
+				<input type="date" class="form-control" th:field="*{admissionDate}" required>
+			</div>
+
+			<div class="mb-3">
+				<label>Patient Name</label>
+				<input type="text" class="form-control" th:field="*{patientName}" required>
+			</div>
+
+			<div class="mb-3">
+				<label>Age</label>
+				<input type="number" class="form-control" th:field="*{age}" required>
+			</div>
+
+			<div class="mb-3">
+				<label>Gender</label>
+				<input type="text" class="form-control" th:field="*{gender}" required>
+			</div>
+
+			<div class="mb-3">
+				<label>Consulatation Fee</label>
+				<input type="number" class="form-control" th:field="*{consultationFee}" required>
+			</div>
+
+			<div class="mb-3">
+				<label>Email</label>
+				<input type="email" class="form-control" th:field="*{email}" required>
+			</div>
+			
+			<button type="submit" class="btn btn-success">
+				Update Patient
+			</button>
+
+			<a th:href="@{/dashboard/patients}" class="btn btn-secondary">
+				Cancel
+			</a>
+
+		</form>
+
+	</div>
+
+	<script th:src="@{/js/hms-ui.js}"></script>
+</body>
+
+</html>

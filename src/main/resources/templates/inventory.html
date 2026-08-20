@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Medicine Inventory - Hospital Management System</title>
+	<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet">
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+	<link th:href="@{/css/style.css}" rel="stylesheet">
+	<link th:href="@{/css/hms-enhancements.css}" rel="stylesheet">
+	<meta name="hms-success" th:content="${successMessage}">
+	<meta name="hms-error" th:content="${errorMessage}">
+</head>
+
+<body class="bg-light">
+	<nav class="navbar navbar-light bg-white shadow-sm px-4 px-lg-5"><a th:href="@{/dashboard}" class="navbar-brand">
+			<h3 class="m-0 text-primary"><i class="far fa-hospital me-2"></i>Hospital Management System</h3>
+		</a><a th:href="@{/dashboard}" class="btn btn-outline-primary">Dashboard</a></nav>
+	<main class="container py-5">
+		<div class="row g-4">
+			<div class="col-lg-4">
+				<div class="card border-0 shadow-sm">
+					<div class="card-body p-4">
+						<h4 class="mb-4" th:text="${medicine.medicineId == 0 ? 'Add Medicine' : 'Update Medicine'}">Add
+							Medicine</h4>
+						<form method="post" th:action="@{/inventory/save}" th:object="${medicine}"><input type="hidden"
+								th:field="*{medicineId}">
+							<div class="mb-3"><label for="name">Medicine Name</label><input id="name"
+									class="form-control" th:field="*{name}" required></div>
+							<div class="mb-3"><label for="stockQuantity">Stock Quantity</label><input id="stockQuantity"
+									type="number" min="0" class="form-control" th:field="*{stockQuantity}" required>
+							</div>
+							<div class="mb-3"><label for="unitPrice">Unit Price</label><input id="unitPrice"
+									type="number" min="0" step="0.01" class="form-control" th:field="*{unitPrice}"
+									required></div>
+							<div class="mb-3"><label for="reorderLevel">Low-stock Level</label><input id="reorderLevel"
+									type="number" min="0" class="form-control" th:field="*{reorderLevel}" required>
+							</div>
+							<button class="btn btn-primary w-100" type="submit"><i class="fas fa-save me-2"></i>Save
+								Medicine</button>
+						</form>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-8">
+				<div class="card border-0 shadow-sm">
+					<div class="card-body p-4">
+						<h4 class="mb-3">Medicine Inventory</h4>
+						<table class="table table-hover align-middle">
+							<thead>
+								<tr>
+									<th>ID</th>
+									<th>Medicine</th>
+									<th>Stock</th>
+									<th>Unit Price</th>
+									<th>Status</th>
+									<th>Actions</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr th:each="item : ${medicines}">
+									<td th:text="${item.medicineId}"></td>
+									<td th:text="${item.name}"></td>
+									<td th:text="${item.stockQuantity}"></td>
+									<td th:text="${#numbers.formatDecimal(item.unitPrice, 1, 2)}"></td>
+									<td><span class="status-badge"
+											th:classappend="${item.stockQuantity <= item.reorderLevel ? ' status-danger' : ' status-success'}"
+											th:text="${item.stockQuantity <= item.reorderLevel ? 'Low Stock' : 'Available'}"></span>
+									</td>
+									<td><a class="btn btn-warning btn-sm"
+											th:href="@{/inventory/edit/{id}(id=${item.medicineId})}">Edit</a>
+										<form class="d-inline hms-confirm-delete" method="post"
+											th:action="@{/inventory/delete/{id}(id=${item.medicineId})}"><button
+												class="btn btn-danger btn-sm">Delete</button></form>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script th:src="@{/js/hms-ui.js}"></script>
+</body>
+
+</html>

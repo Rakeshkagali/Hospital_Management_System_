@@ -1,0 +1,251 @@
+:root {
+	--hms-radius: 16px;
+	--hms-shadow: 0 8px 28px rgba(15, 49, 88, .10);
+	--hms-shadow-hover: 0 16px 38px rgba(15, 49, 88, .18);
+}
+
+.hms-dashboard .hms-module-card,
+.hms-dashboard .hms-stat-card {
+	border: 0;
+	border-radius: var(--hms-radius);
+	box-shadow: var(--hms-shadow);
+	height: 100%;
+	overflow: hidden;
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.hms-dashboard .hms-module-card:hover,
+.hms-dashboard .hms-stat-card:hover {
+	box-shadow: var(--hms-shadow-hover);
+	transform: translateY(-6px);
+}
+
+.hms-dashboard .hms-module-card .card-body {
+	display: flex;
+	flex-direction: column;
+	padding: 1.75rem;
+}
+
+
+
+.hms-dashboard .hms-module-card .card-text {
+	flex-grow: 1;
+	line-height: 1.65;
+}
+
+.hms-module-icon,
+.hms-stat-icon {
+	align-items: center;
+	background: rgba(4, 157, 217, .12);
+	border-radius: 50%;
+	color: var(--primary);
+	display: inline-flex;
+	font-size: 1.4rem;
+	height: 52px;
+	justify-content: center;
+	margin: 0 auto 1rem;
+	width: 52px;
+}
+
+.hms-stat-card .card-body {
+	align-items: center;
+	display: flex;
+	gap: 1rem;
+	padding: 1.25rem;
+}
+
+.hms-stat-card .hms-counter {
+	color: #1b2c51;
+	font-size: 1.8rem;
+	font-weight: 700;
+	line-height: 1;
+}
+
+.hms-stat-card p {
+	margin: .35rem 0 0;
+}
+
+.hms-user-chip {
+	align-items: center;
+	background: #f1f8fb;
+	border-radius: 999px;
+	color: #1b2c51;
+	display: inline-flex;
+	font-size: .88rem;
+	gap: .55rem;
+	margin: 0 1rem;
+	padding: .55rem .9rem;
+}
+
+.hms-user-chip small {
+	color: #65758b;
+	display: block;
+	font-size: .7rem;
+	line-height: 1;
+}
+
+.btn {
+	transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.btn:hover {
+	box-shadow: 0 6px 16px rgba(15, 49, 88, .16);
+	transform: translateY(-1px);
+}
+
+form .mb-3,
+form .mb-4 {
+	position: relative;
+}
+
+form label {
+	color: #344054;
+	font-weight: 600;
+	margin-bottom: .5rem;
+}
+
+.hms-required {
+	color: #dc3545;
+	margin-left: .2rem;
+}
+
+.form-control,
+.form-select {
+	border-radius: 10px;
+	min-height: 46px;
+}
+
+.form-control:focus,
+.form-select:focus {
+	box-shadow: 0 0 0 .2rem rgba(4, 157, 217, .14);
+}
+
+.hms-field-error {
+	color: #dc3545;
+	display: none;
+	font-size: .82rem;
+	margin-top: .35rem;
+}
+
+.was-validated :invalid ~ .hms-field-error {
+	display: block;
+}
+
+.hms-table-toolbar {
+	align-items: center;
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	margin: 1rem 0;
+}
+
+.hms-table-search {
+	border: 1px solid #dce3eb;
+	border-radius: 10px;
+	max-width: 340px;
+	padding: .7rem 1rem;
+	width: 100%;
+}
+
+.hms-table-container {
+	border-radius: 14px;
+	box-shadow: var(--hms-shadow);
+	max-height: 65vh;
+	overflow: auto;
+}
+
+.hms-table-container table {
+	margin-bottom: 0;
+}
+
+.hms-table-container thead th {
+	background: #049dd9 !important;
+	color: #fff !important;
+	position: sticky;
+	top: 0;
+	vertical-align: middle;
+	z-index: 2;
+}
+
+.hms-table-container tbody tr {
+	transition: background-color .18s ease;
+}
+
+.hms-table-container tbody tr:hover {
+	background: rgba(4, 157, 217, .06);
+}
+
+.hms-pagination {
+	align-items: center;
+	display: flex;
+	gap: .5rem;
+	justify-content: flex-end;
+	margin-top: 1rem;
+}
+
+.hms-empty-state {
+	color: #667085;
+	padding: 2.5rem !important;
+	text-align: center !important;
+}
+
+.hms-empty-state i {
+	color: #9bb5c6;
+	display: block;
+	font-size: 2rem;
+	margin-bottom: .65rem;
+}
+
+.status-badge {
+	border-radius: 999px;
+	display: inline-block;
+	font-size: .78rem;
+	font-weight: 700;
+	padding: .35rem .7rem;
+}
+
+.status-success {
+	background: #d1fae5;
+	color: #067647;
+}
+
+.status-warning {
+	background: #fef0c7;
+	color: #b54708;
+}
+
+.status-danger {
+	background: #fee4e2;
+	color: #b42318;
+}
+
+.status-neutral {
+	background: #e9f2f7;
+	color: #344054;
+}
+
+.hms-error-page {
+	align-items: center;
+	background: #f4f8fb;
+	display: flex;
+	min-height: calc(100vh - 75px);
+}
+
+.hms-error-code {
+	color: var(--primary);
+	font-size: clamp(5rem, 14vw, 9rem);
+	font-weight: 800;
+	letter-spacing: -.5rem;
+	line-height: .9;
+}
+
+@media (max-width: 991.98px) {
+	.hms-user-chip {
+		margin: .75rem 1.5rem;
+	}
+
+	.hms-table-toolbar {
+		align-items: stretch;
+		flex-direction: column;
+	}
+}
